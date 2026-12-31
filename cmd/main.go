@@ -11,9 +11,11 @@ import (
 )
 
 func main() {
-	cfg := config.Config{
-		Port: "8080",
+	cfg, err := config.LoadEnv()
+	if err != nil {
+		log.Fatal(err)
 	}
+
 	srv := &http.Server{
 		Handler:      api.NewServer(cfg).Routes(),
 		Addr:         ":" + cfg.Port,
